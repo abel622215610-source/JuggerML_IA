@@ -12,6 +12,7 @@ import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import com.example.juggerml_ia_generativa.ui.screens.HomeScreen
 import ui.screens.MatchsScreen
+import com.example.juggerml_ia_generativa.ui.screens.EnfrentamientosScreen
 import com.example.juggerml_ia_generativa.ui.theme.JuggerML_IA_GENERATIVATheme
 import com.google.firebase.auth.FirebaseAuth
 import ui.screens.*
@@ -105,9 +106,9 @@ fun MainScreen() {
                                 inclusive = true
                             }
                         }
-                    }, onCreateMatch = {
-                        navController.navigate(Screen.MatchsScreen.route){
-                            popUpTo(Screen.Home.route){
+                    }, onNavigateToEnfrentamientos = {
+                        navController.navigate(Screen.Enfrentamientos.route) {
+                            popUpTo(Screen.Home.route) {
                                 inclusive = true
                             }
                         }
@@ -126,10 +127,37 @@ fun MainScreen() {
                     })
                 }
 
+                // Ruta de Enfrentamientos (listado de partidos/duelos)
+                composable(Screen.Enfrentamientos.route) {
+                    EnfrentamientosScreen(
+                        onCreateMatch = {
+                            navController.navigate(Screen.MatchsScreen.route) {
+                                popUpTo(Screen.Enfrentamientos.route) { inclusive = true }
+                            }
+                        },
+                        onNavigateToHome = {
+                            navController.navigate(Screen.Home.route) {
+                                popUpTo(Screen.Enfrentamientos.route) { inclusive = true }
+                            }
+                        },
+                        onSettings = {
+                            navController.navigate(Screen.Settings.route) {
+                                popUpTo(Screen.Enfrentamientos.route) { inclusive = true }
+                            }
+                        }
+                    )
+                }
+
+                // Ruta de Crear Partido (debe seguir registrada en el NavHost)
                 composable(Screen.MatchsScreen.route) {
                     MatchsScreen(
                         onBack = {
-                            navController.navigate(Screen.Home.route) {
+                            navController.navigate(Screen.Enfrentamientos.route) {
+                                popUpTo(Screen.MatchsScreen.route) { inclusive = true }
+                            }
+                        },
+                        onMatchCreated = { _ ->
+                            navController.navigate(Screen.Enfrentamientos.route) {
                                 popUpTo(Screen.MatchsScreen.route) { inclusive = true }
                             }
                         }

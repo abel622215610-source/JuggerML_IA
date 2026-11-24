@@ -12,4 +12,5 @@ sealed class Screen(
     object Settings: Screen("Settings", R.string.titulo_SettingsScreen)
     object Register: Screen("Register", R.string.titulo_RegisterScreen)
     object MatchsScreen: Screen("Matchs", R.string.Title_MatchsScreen)
+    object Enfrentamientos: Screen("Enfrentamientos", R.string.Title_MatchsScreen)
 }

@@ -149,8 +149,7 @@ private fun TeamCard(
     enabled: Boolean,
     onNameChange: (String) -> Unit,
     onStarterChange: (Int, String) -> Unit,
-    onSubstituteChange: (Int, String) -> Unit,
-    onBack: () -> Unit = {}
+    onSubstituteChange: (Int, String) -> Unit
 ) {
     Card(
         shape = MaterialTheme.shapes.large,

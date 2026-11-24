@@ -26,7 +26,8 @@ import com.example.juggerml_ia_generativa.R
 fun HomeScreen(
     onLogout: () -> Unit = {},
     onSettings: () -> Unit = {},
-    onCreateMatch: () -> Unit = {}
+    onNavigateToEnfrentamientos: () -> Unit = {},
+    onNavigateToRecursos: () -> Unit = {}
 ) {
     val context = LocalContext.current
     val url = "https://juggerliga.es/reglamento.php"
@@ -107,8 +108,8 @@ fun HomeScreen(
                 )
                 CircularMenuOption(
                     letter = "⚔\uFE0F",
-                    label = "Partidos",
-                    onClick = onCreateMatch
+                    label = "Enfrentamientos",
+                    onClick = onNavigateToEnfrentamientos
                 )
                 CircularMenuOption(
                     letter = "\uD83D\uDDE3\uFE0F\u200B",

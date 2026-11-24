@@ -24,4 +24,5 @@
     <string name="Boton_onSettings">Ajustes</string>
     <string name="Title_MatchsScreen">Crear partido</string>
     <string name="crear_partido">Crear partido</string>
+    <string name="titulo_EnfrentamientosScreen">Matches</string>
 </resources>
