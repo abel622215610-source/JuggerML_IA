@@ -1,11 +1,7 @@
 package ui.navigation
 
-import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.font.FontWeight
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
@@ -16,6 +12,7 @@ import com.example.juggerml_ia_generativa.ui.screens.EnfrentamientosScreen
 import com.example.juggerml_ia_generativa.ui.theme.JuggerML_IA_GENERATIVATheme
 import com.google.firebase.auth.FirebaseAuth
 import ui.screens.*
+import ui.viewmodel.EnfrentamientosViewModel
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -159,6 +156,30 @@ fun MainScreen() {
                         onMatchCreated = { _ ->
                             navController.navigate(Screen.Enfrentamientos.route) {
                                 popUpTo(Screen.MatchsScreen.route) { inclusive = true }
+                            }
+                        }
+                    )
+                }
+
+                composable(Screen.Enfrentamientos.route) {
+                    val enfrentamientosViewModel: EnfrentamientosViewModel = androidx.lifecycle.viewmodel.compose.viewModel()
+                    val enfrentamientosState by enfrentamientosViewModel.uiState.collectAsState()
+
+                    EnfrentamientosScreen(
+                        enfrentamientos = enfrentamientosState.items,
+                        onCreateMatch = {
+                            navController.navigate(Screen.MatchsScreen.route) {
+                                popUpTo(Screen.Enfrentamientos.route) { inclusive = true }
+                            }
+                        },
+                        onNavigateToHome = {
+                            navController.navigate(Screen.Home.route) {
+                                popUpTo(Screen.Enfrentamientos.route) { inclusive = true }
+                            }
+                        },
+                        onSettings = {
+                            navController.navigate(Screen.Settings.route) {
+                                popUpTo(Screen.Enfrentamientos.route) { inclusive = true }
                             }
                         }
                     )

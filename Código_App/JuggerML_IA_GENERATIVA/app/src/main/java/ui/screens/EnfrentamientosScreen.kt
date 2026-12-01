@@ -19,7 +19,7 @@ import androidx.compose.ui.unit.sp
 
 // Modelo de ejemplo provisional para visualizar la lista hasta enlazar con vuestra entidad/BD
 data class EnfrentamientoItem(
-    val id: Int,
+    val id: String,
     val titulo: String,
     val tipo: String, // "Partido" o "Duelo"
     val detalle: String
@@ -265,8 +265,8 @@ fun EnfrentamientosScreen(
 @Composable
 fun EnfrentamientosScreenPreview() {
     val datosPrueba = listOf(
-        EnfrentamientoItem(1, "HELLSING vs Equipo Rival", "Partido", "Viernes · 18:30"),
-        EnfrentamientoItem(2, "Duelo de Pompfen", "Duelo", "Domingo · 11:00")
+        EnfrentamientoItem("1", "HELLSING vs Equipo Rival", "Partido", "Viernes · 18:30"),
+        EnfrentamientoItem("2", "Duelo de Pompfen", "Duelo", "Domingo · 11:00")
     )
     MaterialTheme {
         EnfrentamientosScreen(enfrentamientos = datosPrueba)

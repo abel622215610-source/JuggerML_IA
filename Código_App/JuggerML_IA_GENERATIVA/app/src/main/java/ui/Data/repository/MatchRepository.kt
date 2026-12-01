@@ -5,6 +5,10 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.tasks.await
 import ui.Data.Match
 import ui.Data.Team
+import com.google.firebase.firestore.Query
+import kotlinx.coroutines.channels.awaitClose
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.callbackFlow
 
 /**
  * Requiere: org.jetbrains.kotlinx:kotlinx-coroutines-play-services
@@ -24,5 +28,20 @@ class MatchRepository(
         throw e
     } catch (e: Exception) {
         Result.failure(e)
+    }
+
+    fun observeMatches(): Flow<Result<List<Match>>> = callbackFlow {
+        val registration = matches
+            .orderBy("createdAt", Query.Direction.DESCENDING)
+            .addSnapshotListener { snapshot, error ->
+                if (error != null) {
+                    trySend(Result.failure(error))
+                    return@addSnapshotListener
+                }
+                val list = snapshot?.toObjects(Match::class.java).orEmpty()
+                trySend(Result.success(list))
+            }
+
+        awaitClose { registration.remove() }
     }
 }
